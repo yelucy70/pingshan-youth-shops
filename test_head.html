@@ -1,0 +1,50 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>鍧北鍖洪潚鏄ュ皬搴楁秷璐瑰浘锟?/title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f7fa;
+            overflow: hidden;
+        }
+        
+        /* 妗岄潰绔竷灞€ */
+        .desktop-layout {
+            display: flex;
+            height: 100vh;
+        }
+        
+        /* 鎵嬫満绔竷灞€ */
+        .mobile-layout {
+            display: none;
+            flex-direction: column;
+            height: 100vh;
+        }
+        
+        /* 鍦板浘瀹瑰櫒 */
+        .map-container {
+            flex: 1;
+            overflow: auto;
+            position: relative;
+            background: #333;
+        }
+        .map-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+        #mapImage {
+            display: block;
+            max-width: 100%;
+        }
+        
+        /* 鍦版爣鏍囪 */
+        .marker {
+            position: absolute;
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%);
+            border: 3px solid white;

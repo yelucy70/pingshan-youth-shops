@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试日志</title>
+</head>
+<body>
+    <h1>测试页面</h1>
+    <p>打开浏览器控制台查看日志</p>
+    <script>
+        console.log('测试日志 - Script loaded');
+        
+        function init() {
+            console.log('测试日志 - init function called');
+            document.querySelector('p').textContent = '脚本已执行！';
+        }
+        
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

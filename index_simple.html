@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>坪山区青春小店消费图鉴</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f7fa;
+            overflow: hidden;
+        }
+        .desktop-layout {
+            display: flex;
+            height: 100vh;
+        }
+        .map-container {
+            flex: 1;
+            background: #333;
+            position: relative;
+        }
+        .map-wrapper {
+            position: relative;
+        }
+        .map-wrapper img {
+            width: 100%;
+            height: auto;
+        }
+        .sidebar {
+            width: 320px;
+            background: white;
+            display: flex;
+            flex-direction: column;
+        }
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        .shop-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px;
+        }
+        .shop-item {
+            padding: 12px;
+            background: #f5f7fa;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+        .marker {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: #ff0080;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+        @media screen and (max-width: 768px) {
+            .desktop-layout { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="desktop-layout">
+        <div class="map-container">
+            <div class="map-wrapper" id="mapWrapper">
+                <img id="mapImage" src="坪山区青春小店消费图鉴地图.jpg" alt="地图">
+            </div>
+        </div>
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h1>🌸 青春小店</h1>
+                <p>坪山区消费图鉴</p>
+            </div>
+            <div class="shop-list" id="shopList"></div>
+        </div>
+    </div>
+
+    <script>
+        try {
+            const shopData = {
+                "total": 3,
+                "shops": [
+                    {"id": "001", "name": "BasilBistro罗勒", "category": ["餐饮美食"], "mapPosition": {"x": 200, "y": 200}},
+                    {"id": "002", "name": "六合空间烤吧", "category": ["餐饮美食"], "mapPosition": {"x": 300, "y": 300}},
+                    {"id": "003", "name": "鹏鹏虾庄", "category": ["餐饮美食"], "mapPosition": {"x": 400, "y": 400}}
+                ]
+            };
+
+            function renderShopList() {
+                const list = document.getElementById('shopList');
+                list.innerHTML = shopData.shops.map((shop, idx) => `
+                    <div class="shop-item" onclick="showShop('${shop.id}')">
+                        <div style="font-weight:600">${idx + 1}. ${shop.name}</div>
+                        <div style="font-size:12px;color:#667eea">${shop.category[0]}</div>
+                    </div>
+                `).join('');
+            }
+
+            function renderMarkers() {
+                const wrapper = document.getElementById('mapWrapper');
+                shopData.shops.forEach((shop, idx) => {
+                    const marker = document.createElement('div');
+                    marker.className = 'marker';
+                    marker.style.left = shop.mapPosition.x + 'px';
+                    marker.style.top = shop.mapPosition.y + 'px';
+                    marker.title = shop.name;
+                    wrapper.appendChild(marker);
+                });
+            }
+
+            function showShop(id) {
+                const shop = shopData.shops.find(s => s.id === id);
+                if (shop) alert('您选择了: ' + shop.name);
+            }
+
+            renderShopList();
+            renderMarkers();
+            console.log('页面加载成功!');
+        } catch (e) {
+            console.error('错误:', e);
+            alert('加载失败: ' + e.message);
+        }
+    </script>
+</body>
+</html>
